@@ -1,0 +1,297 @@
+{
+  "classes": [
+    { "id": "malignos", "name": "Criaturas Malignas", "synergyDesc": "+dano em ataques sombrios" },
+    { "id": "floresta", "name": "Criaturas da Floresta", "synergyDesc": "+dano em ataques naturais" },
+    { "id": "interdimensional", "name": "Seres Interdimensionais", "synergyDesc": "+dano em ataques do vazio" },
+    { "id": "magico", "name": "Mágicos", "synergyDesc": "+dano em ataques arcanos" }
+  ],
+  "synergy": {
+    "2": 0.10,
+    "3": 0.25
+  },
+  "cards": [
+    {
+      "id": "malignos_01",
+      "name": "Almas Vagantes",
+      "class": "malignos",
+      "hp": 110,
+      "isBonus": false,
+      "price": 20,
+      "image": "/cards/malignos/malignos_01.jpg",
+      "attacks": [
+        { "id": "garra_sombria", "name": "Tentáculo Sombrio", "dmg": 18, "description": "Golpe de tentáculos sombrios que envolvem o manto de olhos. Dano direto.", "effect": null },
+        { "id": "sopro_amaldicoado", "name": "Grito das Almas", "dmg": 16, "description": "As almas presas gritam ao mesmo tempo, abrindo um corte que sangra no próximo turno.", "effect": { "type": "bleed", "dmgPerTurn": 10, "turns": 1 } },
+        { "id": "corrupcao", "name": "Colapso de Almas", "dmg": 30, "description": "Centenas de olhos convergem numa explosão de energia sombria.", "effect": null }
+      ]
+    },
+    {
+      "id": "malignos_02",
+      "name": "Yhul, o Condenado",
+      "class": "malignos",
+      "hp": 130,
+      "isBonus": false,
+      "price": 25,
+      "image": "/cards/malignos/malignos_02.jpg",
+      "attacks": [
+        { "id": "mordida_negra", "name": "Corrente Amaldiçoada", "dmg": 18, "description": "As correntes de Yhul cortam fundo, deixando um ferimento que sangra no próximo turno.", "effect": { "type": "bleed", "dmgPerTurn": 9, "turns": 1 } },
+        { "id": "grito_infernal", "name": "Riso Sinistro", "dmg": 22, "description": "O sorriso sob a máscara paralisa o alvo de puro terror. Dano direto.", "effect": null },
+        { "id": "abraco_final", "name": "Abraço do Condenado", "dmg": 16, "description": "Yhul suga a vida do alvo através das correntes e se cura.", "effect": { "type": "lifesteal", "percent": 0.5 } }
+      ]
+    },
+    {
+      "id": "malignos_03",
+      "name": "Senhor dos Medos",
+      "class": "malignos",
+      "hp": 95,
+      "isBonus": false,
+      "price": 18,
+      "image": "/cards/malignos/malignos_03.jpg",
+      "attacks": [
+        { "id": "toque_gelido", "name": "Sorriso Sinistro", "dmg": 16, "description": "O sorriso do Senhor dos Medos gela o sangue do alvo. Dano direto.", "effect": null },
+        { "id": "lamina_espectral", "name": "Garras do Pavor", "dmg": 20, "description": "Garras afiadas cortam fundo, ferimento sangra no próximo turno.", "effect": { "type": "bleed", "dmgPerTurn": 10, "turns": 1 } },
+        { "id": "possessao", "name": "Fúria Infernal", "dmg": 32, "description": "O terror puro se transforma em fúria devastadora.", "effect": null }
+      ]
+    },
+    {
+      "id": "malignos_04",
+      "name": "Progban, o Exilado",
+      "class": "malignos",
+      "hp": 120,
+      "isBonus": false,
+      "price": 24,
+      "image": "/cards/malignos/malignos_04.jpg",
+      "attacks": [
+        { "id": "corte_sombrio", "name": "Mordida da Alcateia", "dmg": 20, "description": "A alcateia disfarçada ataca em bando, ferimento sangra por dois turnos.", "effect": { "type": "bleed", "dmgPerTurn": 8, "turns": 2 } },
+        { "id": "execucao", "name": "Investida do Exilado", "dmg": 34, "description": "Progban avança com força total. Seu golpe mais brutal.", "effect": null },
+        { "id": "manto_negro", "name": "Uivo Sombrio", "dmg": 14, "description": "Um uivo distorcido confunde o alvo por um instante.", "effect": null }
+      ]
+    },
+    {
+      "id": "malignos_bonus",
+      "name": "Cria do Delírio",
+      "class": "malignos",
+      "hp": 160,
+      "isBonus": true,
+      "price": 40,
+      "image": "/cards/malignos/malignos_bonus.jpg",
+      "attacks": [
+        { "id": "juizo_sombrio", "name": "Eclipse Sombrio", "dmg": 30, "description": "Um eclipse negro se abre sobre o alvo, ferimento sangra por dois turnos.", "effect": { "type": "bleed", "dmgPerTurn": 12, "turns": 2 } },
+        { "id": "chamas_negras", "name": "Sopro do Vazio", "dmg": 22, "description": "A Cria do Delírio absorve a essência vital do alvo.", "effect": { "type": "lifesteal", "percent": 0.5 } },
+        { "id": "colapso", "name": "Colapso Existencial", "dmg": 38, "description": "A realidade desaba sobre o alvo. O golpe mais devastador da Cria.", "effect": null }
+      ]
+    },
+
+    {
+      "id": "floresta_01",
+      "name": "Nomeor, o Senhor do Pântano",
+      "class": "floresta",
+      "hp": 125,
+      "isBonus": false,
+      "price": 20,
+      "image": "/cards/floresta/floresta_01.jpg",
+      "attacks": [
+        { "id": "investida_espinhos", "name": "Golpe de Chifres", "dmg": 20, "description": "Os chifres antigos de Nomeor golpeiam com força. Dano direto.", "effect": null },
+        { "id": "raizes_prendedoras", "name": "Lodo Venenoso", "dmg": 12, "description": "O lodo do pântano ao redor de Nomeor envenena o alvo por 3 turnos.", "effect": { "type": "poison", "dmgPerTurn": 6, "turns": 3 } },
+        { "id": "furia_selvagem", "name": "Fúria do Pântano", "dmg": 28, "description": "A fúria ancestral do senhor do pântano desperta.", "effect": null }
+      ]
+    },
+    {
+      "id": "floresta_02",
+      "name": "Selir, a Mãe Natureza",
+      "class": "floresta",
+      "hp": 105,
+      "isBonus": false,
+      "price": 19,
+      "image": "/cards/floresta/floresta_02.jpg",
+      "attacks": [
+        { "id": "mordida_feroz", "name": "Toque de Asas", "dmg": 24, "description": "As asas aladas de Selir cortam o alvo. Dano direto.", "effect": null },
+        { "id": "uivo_da_matilha", "name": "Pólen Tóxico", "dmg": 14, "description": "O pólen das flores de Selir envenena o alvo por 2 turnos.", "effect": { "type": "poison", "dmgPerTurn": 6, "turns": 2 } },
+        { "id": "salto_predador", "name": "Fúria da Mata", "dmg": 30, "description": "A força bruta da natureza se manifesta em Selir.", "effect": null }
+      ]
+    },
+    {
+      "id": "floresta_03",
+      "name": "Flymy, a Princesa das Fadas",
+      "class": "floresta",
+      "hp": 100,
+      "isBonus": false,
+      "price": 18,
+      "image": "/cards/floresta/floresta_03.jpg",
+      "attacks": [
+        { "id": "chicote_de_galhos", "name": "Rajada Dourada", "dmg": 18, "description": "Flymy golpeia com as asas cobertas de pó dourado. Dano direto.", "effect": null },
+        { "id": "esporos_toxicos", "name": "Pó de Fada", "dmg": 10, "description": "O pó mágico de Flymy envenena o alvo por 3 turnos.", "effect": { "type": "poison", "dmgPerTurn": 8, "turns": 3 } },
+        { "id": "despertar_da_mata", "name": "Brilho Radiante", "dmg": 26, "description": "O brilho pleno da princesa das fadas ofusca e fere o alvo.", "effect": null }
+      ]
+    },
+    {
+      "id": "floresta_04",
+      "name": "Esperança",
+      "class": "floresta",
+      "hp": 140,
+      "isBonus": false,
+      "price": 23,
+      "image": "/cards/floresta/floresta_04.jpg",
+      "attacks": [
+        { "id": "patada", "name": "Investida Etérea", "dmg": 22, "description": "Esperança avança com passos etéreos e velozes. Dano direto.", "effect": null },
+        { "id": "investida_bruta", "name": "Toque da Esperança", "dmg": 18, "description": "A luz de Esperança cura quem a invoca.", "effect": { "type": "lifesteal", "percent": 0.4 } },
+        { "id": "esmagar", "name": "Fúria Radiante", "dmg": 30, "description": "O brilho de Esperança se torna uma força avassaladora.", "effect": null }
+      ]
+    },
+    {
+      "id": "floresta_bonus",
+      "name": "Lacaio da Floresta",
+      "class": "floresta",
+      "hp": 170,
+      "isBonus": true,
+      "price": 40,
+      "image": "/cards/floresta/floresta_bonus.jpg",
+      "attacks": [
+        { "id": "explosao_de_seiva", "name": "Olhar do Abismo Verde", "dmg": 30, "description": "O olho central do Lacaio emite um raio de energia vital.", "effect": null },
+        { "id": "raizes_ancestrais", "name": "Tentáculos Radiculares", "dmg": 16, "description": "Tentáculos-raiz envenenam o alvo por 3 turnos.", "effect": { "type": "poison", "dmgPerTurn": 8, "turns": 3 } },
+        { "id": "renascer_selvagem", "name": "Renascer Selvagem", "dmg": 0, "description": "Sacrifica 20 de vida própria para trazer de volta um aliado caído com metade do HP.", "effect": { "type": "revive", "hpCost": 20, "reviveHpPercent": 0.5 } }
+      ]
+    },
+
+    {
+      "id": "interdimensional_01",
+      "name": "Morte",
+      "class": "interdimensional",
+      "hp": 100,
+      "isBonus": false,
+      "price": 20,
+      "image": "/cards/interdimensional/interdimensional_01.jpg",
+      "attacks": [
+        { "id": "distorcao", "name": "Toque Sombrio", "dmg": 20, "description": "Morte estende a mão através do vazio estelar. Dano direto.", "effect": null },
+        { "id": "vortice", "name": "Sussurro Final", "dmg": 16, "description": "Um sussurro gélido corrói o alvo, sangramento dimensional no próximo turno.", "effect": { "type": "bleed", "dmgPerTurn": 9, "turns": 1 } },
+        { "id": "toque_do_vazio", "name": "Toque do Vazio", "dmg": 18, "description": "Morte drena a energia vital do alvo através do vazio.", "effect": { "type": "lifesteal", "percent": 0.4 } }
+      ]
+    },
+    {
+      "id": "interdimensional_02",
+      "name": "Desejo",
+      "class": "interdimensional",
+      "hp": 90,
+      "isBonus": false,
+      "price": 19,
+      "image": "/cards/interdimensional/interdimensional_02.jpg",
+      "attacks": [
+        { "id": "raio_prismatico", "name": "Fascínio Cósmico", "dmg": 24, "description": "O brilho de Desejo atrai e atordoa o alvo. Dano direto.", "effect": null },
+        { "id": "fenda_espacial", "name": "Anseio Fragmentado", "dmg": 16, "description": "O desejo insaciável rasga o alvo, sangramento dimensional no próximo turno.", "effect": { "type": "bleed", "dmgPerTurn": 10, "turns": 1 } },
+        { "id": "colapso_dimensional", "name": "Consumação", "dmg": 32, "description": "Desejo se realiza com força avassaladora.", "effect": null }
+      ]
+    },
+    {
+      "id": "interdimensional_03",
+      "name": "Destruição",
+      "class": "interdimensional",
+      "hp": 115,
+      "isBonus": false,
+      "price": 22,
+      "image": "/cards/interdimensional/interdimensional_03.jpg",
+      "attacks": [
+        { "id": "garras_multiplas", "name": "Golpe das Asas", "dmg": 22, "description": "As seis asas radiantes de Destruição atacam ao mesmo tempo.", "effect": null },
+        { "id": "grito_alien", "name": "Anéis do Apocalipse", "dmg": 14, "description": "Os anéis de luz rasgam o alvo, sangramento dimensional por 2 turnos.", "effect": { "type": "bleed", "dmgPerTurn": 8, "turns": 2 } },
+        { "id": "ruptura", "name": "Ruptura", "dmg": 30, "description": "Destruição desce em sua forma mais pura e devastadora.", "effect": null }
+      ]
+    },
+    {
+      "id": "interdimensional_04",
+      "name": "Sonho",
+      "class": "interdimensional",
+      "hp": 108,
+      "isBonus": false,
+      "price": 21,
+      "image": "/cards/interdimensional/interdimensional_04.jpg",
+      "attacks": [
+        { "id": "chuva_cosmica", "name": "Sussurro Onírico", "dmg": 22, "description": "Sonho toca a mente do alvo com visões perturbadoras.", "effect": null },
+        { "id": "gravidade_instavel", "name": "Pesadelo Selado", "dmg": 14, "description": "O símbolo no peito de Sonho amaldiçoa o alvo, sangramento dimensional por 2 turnos.", "effect": { "type": "bleed", "dmgPerTurn": 9, "turns": 2 } },
+        { "id": "supernova", "name": "Despertar Brutal", "dmg": 34, "description": "Acordar de um sonho de Sonho é uma experiência devastadora.", "effect": null }
+      ]
+    },
+    {
+      "id": "interdimensional_bonus",
+      "name": "Destino",
+      "class": "interdimensional",
+      "hp": 150,
+      "isBonus": true,
+      "price": 40,
+      "image": "/cards/interdimensional/interdimensional_bonus.jpg",
+      "attacks": [
+        { "id": "fim_de_tudo", "name": "Fim de Tudo", "dmg": 34, "description": "Destino convoca o fim de uma realidade inteira sobre o alvo.", "effect": null },
+        { "id": "buraco_negro", "name": "Buraco Negro", "dmg": 18, "description": "Um buraco negro se abre entre os planetas, sangramento dimensional por 2 turnos.", "effect": { "type": "bleed", "dmgPerTurn": 12, "turns": 2 } },
+        { "id": "eco_do_caos", "name": "Eco do Caos", "dmg": 20, "description": "Destino absorve a energia vital de incontáveis mundos.", "effect": { "type": "lifesteal", "percent": 0.5 } }
+      ]
+    },
+
+    {
+      "id": "magico_01",
+      "name": "Cervo do Vale Yumil",
+      "class": "magico",
+      "hp": 90,
+      "isBonus": false,
+      "price": 18,
+      "image": "/cards/magico/magico_01.jpg",
+      "attacks": [
+        { "id": "bola_de_fogo", "name": "Chifrada Élfica", "dmg": 24, "description": "O cervo ataca com seus imponentes chifres cristalinos. Dano direto.", "effect": null },
+        { "id": "lanca_de_gelo", "name": "Marca do Vale", "dmg": 16, "description": "O toque gélido do cervo deixa uma marca que arde no próximo turno.", "effect": { "type": "bleed", "dmgPerTurn": 8, "turns": 1 } },
+        { "id": "explosao_arcana", "name": "Fúria do Vale Sagrado", "dmg": 30, "description": "O cervo ancestral desperta sua força mística total.", "effect": null }
+      ]
+    },
+    {
+      "id": "magico_02",
+      "name": "Demônio da Guerra de Vereda",
+      "class": "magico",
+      "hp": 95,
+      "isBonus": false,
+      "price": 20,
+      "image": "/cards/magico/magico_02.jpg",
+      "attacks": [
+        { "id": "runa_explosiva", "name": "Tempestade de Gelo", "dmg": 26, "description": "O demônio conjura uma nevasca cortante. Dano direto.", "effect": null },
+        { "id": "raio_arcano", "name": "Sopro Devorador", "dmg": 14, "description": "O demônio drena a energia vital do alvo pela boca sorridente.", "effect": { "type": "lifesteal", "percent": 0.4 } },
+        { "id": "selo_de_poder", "name": "Fúria da Guerra", "dmg": 28, "description": "A fúria da guerra de Vereda se manifesta em toda sua força.", "effect": null }
+      ]
+    },
+    {
+      "id": "magico_03",
+      "name": "Criatura da Dimensão 4",
+      "class": "magico",
+      "hp": 100,
+      "isBonus": false,
+      "price": 19,
+      "image": "/cards/magico/magico_03.jpg",
+      "attacks": [
+        { "id": "misseis_magicos", "name": "Balança do Julgamento", "dmg": 18, "description": "As balanças suspensas golpeiam o alvo com peso dimensional.", "effect": null },
+        { "id": "tempestade_arcana", "name": "Maldição do Juiz", "dmg": 14, "description": "O julgamento da criatura amaldiçoa o alvo por 3 turnos.", "effect": { "type": "poison", "dmgPerTurn": 6, "turns": 3 } },
+        { "id": "vortice_magico", "name": "Veredito Final", "dmg": 30, "description": "A sentença final é proferida com poder total.", "effect": null }
+      ]
+    },
+    {
+      "id": "magico_04",
+      "name": "Invocação da Brunhilda",
+      "class": "magico",
+      "hp": 112,
+      "isBonus": false,
+      "price": 22,
+      "image": "/cards/magico/magico_04.jpg",
+      "attacks": [
+        { "id": "pagina_cortante", "name": "Lança Carmesim", "dmg": 20, "description": "Brunhilda avança com sua lança através do campo de espinhos vermelhos.", "effect": null },
+        { "id": "feitico_proibido", "name": "Grito de Guerra", "dmg": 30, "description": "O grito de batalha de Brunhilda é seu golpe mais mortal.", "effect": null },
+        { "id": "escudo_de_mana", "name": "Sangue do Campo", "dmg": 10, "description": "Brunhilda absorve a energia do campo de batalha e se cura.", "effect": { "type": "lifesteal", "percent": 0.6 } }
+      ]
+    },
+    {
+      "id": "magico_bonus",
+      "name": "Celeste da Sabedoria",
+      "class": "magico",
+      "hp": 155,
+      "isBonus": true,
+      "price": 40,
+      "image": "/cards/magico/magico_bonus.jpg",
+      "attacks": [
+        { "id": "meteoro_arcano", "name": "Julgamento Celeste", "dmg": 34, "description": "O terceiro olho de Celeste emite um raio de sabedoria pura.", "effect": null },
+        { "id": "tempo_congelado", "name": "Meditação Absorvente", "dmg": 18, "description": "Celeste absorve metade da energia vital como conhecimento.", "effect": { "type": "lifesteal", "percent": 0.5 } },
+        { "id": "ressurreicao_arcana", "name": "Ressurreição Arcana", "dmg": 0, "description": "Sacrifica 25 de vida própria para ressuscitar um aliado caído com metade do HP.", "effect": { "type": "revive", "hpCost": 25, "reviveHpPercent": 0.5 } }
+      ]
+    }
+  ]
+}

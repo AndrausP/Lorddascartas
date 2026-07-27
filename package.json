@@ -1,0 +1,11 @@
+{
+  "name": "lord-das-cartas",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev:client": "npm run dev --workspace client"
+  }
+}
