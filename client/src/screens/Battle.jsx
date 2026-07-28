@@ -5,6 +5,7 @@ import Countdown from '../components/Countdown';
 export default function Battle({ gs }) {
   const { room, log, myTurn, opponentTurn, me, send } = gs;
   const [liveState, setLiveState] = useState({}); // playerId -> {cardName, class, hp, maxHp}
+  const [fx, setFx] = useState({}); // playerId -> 'attack' | 'hit' (transient animation state)
 
   const myPlayer = room.players.find((p) => p.id === me?.id);
 
@@ -40,6 +41,17 @@ export default function Battle({ gs }) {
           maxHp: last.defenderMaxHp,
         },
       }));
+      const attackerId = last.attackerId;
+      const defenderId = last.defenderId;
+      setFx((f) => ({ ...f, [attackerId]: 'attack', [defenderId]: 'hit' }));
+      setTimeout(() => {
+        setFx((f) => {
+          const next = { ...f };
+          if (next[attackerId] === 'attack') delete next[attackerId];
+          if (next[defenderId] === 'hit') delete next[defenderId];
+          return next;
+        });
+      }, 500);
     }
     if (last.kind === 'status_tick') {
       setLiveState((s) => ({
@@ -106,9 +118,9 @@ export default function Battle({ gs }) {
               {oppSide.name} <span className="vs-sep">vs</span> {mySide.name} <span className="you-tag">(você)</span>
             </h1>
             <div className="duel-pair">
-              <FighterCard name={oppSide.name} live={liveState[oppSide.id]} />
+              <FighterCard name={oppSide.name} live={liveState[oppSide.id]} side="left" fx={fx[oppSide.id]} />
               <div className="duel-vs">VS</div>
-              <FighterCard name={`${mySide.name} (você)`} you live={liveState[mySide.id]} />
+              <FighterCard name={`${mySide.name} (você)`} you live={liveState[mySide.id]} side="right" fx={fx[mySide.id]} />
             </div>
           </>
         ) : byeEvent ? (
@@ -177,9 +189,10 @@ export default function Battle({ gs }) {
   );
 }
 
-function FighterCard({ name, you, live }) {
+function FighterCard({ name, you, live, side, fx }) {
+  const fxClass = fx === 'attack' ? `fx-attack fx-attack-${side}` : fx === 'hit' ? 'fx-hit' : '';
   return (
-    <div className="duel-pair-side">
+    <div className={`duel-pair-side ${fxClass}`}>
       <div className={`duel-pair-name ${you ? 'you' : ''}`}>{name}</div>
       {live ? (
         <CardView

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from './lib/supabaseClient';
+import { getClientId } from './lib/clientId';
 import { Room, Player, attachAuthorityListeners, addJoinedPlayer, broadcastRoomUpdate } from './game/roomAuthority';
 
 export function useGameSocket() {
@@ -7,6 +8,7 @@ export function useGameSocket() {
   const changesChannelRef = useRef(null);
   const roomRef = useRef(null); // only set when this tab is the host authority
   const meIdRef = useRef(null);
+  const joiningRef = useRef(false); // guards against double create/join (double-click, StrictMode)
 
   const [connected, setConnected] = useState(false);
   const [me, setMe] = useState(null); // { id, name }
@@ -55,13 +57,18 @@ export function useGameSocket() {
         setOpponentTurn(null);
         break;
       case 'opponent_turn':
-        if (msg._exceptId && msg._exceptId === meIdRef.current) break;
+        // sent privately to the defender only, so it's always relevant to me
         setOpponentTurn(msg);
         setMyTurn(null);
         break;
       case 'turn_result':
-        setMyTurn(null);
-        setOpponentTurn(null);
+        // broadcast to the whole room (so spectators see it in the log); only
+        // clear my attack/opponent panels if this turn actually involved me —
+        // otherwise a concurrent duel's turn_result wipes my own pending turn
+        if (msg.attackerId === meIdRef.current || msg.defenderId === meIdRef.current) {
+          setMyTurn(null);
+          setOpponentTurn(null);
+        }
         setLog((l) => [...l, { kind: 'turn_result', ...msg }]);
         break;
       case 'status_tick':
@@ -124,10 +131,16 @@ export function useGameSocket() {
 
   const createParty = useCallback(
     async (name) => {
+      if (joiningRef.current) return;
+      joiningRef.current = true;
       setError(null);
-      const { data, error: rpcError } = await supabase.rpc('create_room', { p_name: name });
+      const { data, error: rpcError } = await supabase.rpc('create_room', {
+        p_name: name,
+        p_client_id: getClientId(),
+      });
       if (rpcError) {
         setError(rpcError.message);
+        joiningRef.current = false;
         return;
       }
       const { code, player_id: playerId } = data[0];
@@ -163,11 +176,18 @@ export function useGameSocket() {
 
   const joinParty = useCallback(
     async (name, code) => {
+      if (joiningRef.current) return;
+      joiningRef.current = true;
       setError(null);
       const upperCode = String(code || '').trim().toUpperCase();
-      const { data, error: rpcError } = await supabase.rpc('join_room', { p_code: upperCode, p_name: name });
+      const { data, error: rpcError } = await supabase.rpc('join_room', {
+        p_code: upperCode,
+        p_name: name,
+        p_client_id: getClientId(),
+      });
       if (rpcError) {
         setError(rpcError.message);
+        joiningRef.current = false;
         return;
       }
       const { player_id: playerId } = data[0];

@@ -91,10 +91,6 @@ function broadcast(room, msg) {
   room.channel.send({ type: 'broadcast', event: 'room', payload: msg });
 }
 
-function broadcastExcept(room, exceptId, msg) {
-  room.channel.send({ type: 'broadcast', event: 'room', payload: { ...msg, _exceptId: exceptId } });
-}
-
 function broadcastRoomUpdate(room) {
   broadcast(room, room.toRoomUpdate());
 }
@@ -135,7 +131,7 @@ function waitForChoice(player, timeoutMs, onTimeout) {
 }
 
 async function runDraftForPlayer(room, player, isBonus) {
-  const offer = draftOffer(isBonus);
+  const offer = draftOffer(isBonus, room.round);
   const deadline = Date.now() + DRAFT_TIME;
   send(room, player, { type: 'draft_offer', mode: 'new', cards: offer, deadline, isBonus });
 
@@ -237,12 +233,15 @@ async function runShopForPlayer(room, player) {
 
 function promptAttack(room, duel, side) {
   const attackerEntry = duel.sides[side];
+  const defenderEntry = duel.sides[side === 'A' ? 'B' : 'A'];
   const player = attackerEntry.player;
   const card = attackerEntry.card;
   const deadline = Date.now() + ATTACK_TIME;
 
   send(room, player, { type: 'your_turn', attacks: card.attacks, deadline, cardName: card.name });
-  broadcastExcept(room, player.id, {
+  // Sent privately to the defender only — a room-wide broadcast would also reach
+  // players in other concurrent duels and stomp on their own pending turn state.
+  send(room, defenderEntry.player, {
     type: 'opponent_turn',
     attackerId: player.id,
     attackerName: player.name,

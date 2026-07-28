@@ -63,8 +63,21 @@ export function synergyMultiplier(team, cardClass) {
   return 1;
 }
 
-export function draftOffer(isBonus) {
-  const normals = drawRandom(NORMAL_CARDS, isBonus ? 2 : 3);
+const STRENGTH_SORTED = [...NORMAL_CARDS].sort((a, b) => a.hp - b.hp);
+const STRENGTH_TIER = Math.ceil(STRENGTH_SORTED.length / 3);
+
+// Early rounds only offer the weakest third of the catalog, then the middle
+// third unlocks, then the strongest cards — so packs get progressively
+// stronger as the draft goes on instead of being fully random from round 1.
+function tieredPool(round) {
+  if (round <= 2) return STRENGTH_SORTED.slice(0, STRENGTH_TIER);
+  if (round <= 4) return STRENGTH_SORTED.slice(0, STRENGTH_TIER * 2);
+  return STRENGTH_SORTED;
+}
+
+export function draftOffer(isBonus, round) {
+  const pool = tieredPool(round);
+  const normals = drawRandom(pool, isBonus ? 2 : 3);
   if (!isBonus) return normals;
   const bonus = drawRandom(BONUS_CARDS, 1);
   return [...normals, ...bonus].sort(() => Math.random() - 0.5);

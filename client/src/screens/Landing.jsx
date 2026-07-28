@@ -3,13 +3,16 @@ import { useState } from 'react';
 export default function Landing({ gs, name, setName }) {
   const [code, setCode] = useState('');
   const [mode, setMode] = useState(null); // 'create' | 'join'
+  const [submitting, setSubmitting] = useState(false);
 
-  const canSubmit = name.trim().length > 0 && (mode === 'create' || code.trim().length === 6);
+  const canSubmit = !submitting && name.trim().length > 0 && (mode === 'create' || code.trim().length === 6);
 
-  const submit = () => {
+  const submit = async () => {
     if (!canSubmit) return;
-    if (mode === 'create') gs.createParty(name.trim());
-    else gs.joinParty(name.trim(), code.trim());
+    setSubmitting(true);
+    if (mode === 'create') await gs.createParty(name.trim());
+    else await gs.joinParty(name.trim(), code.trim());
+    setSubmitting(false);
   };
 
   return (
